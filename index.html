@@ -635,7 +635,7 @@
                 <label>Username</label>
                 <div class="input-wrapper">
                     <i class="fa-regular fa-user"></i>
-                    <input type="text" id="username" value="havis" placeholder="Username">
+                    <input type="text" id="username" value="" placeholder="Masukkan Username">
                 </div>
             </div>
 
@@ -643,7 +643,7 @@
                 <label>Password</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-lock"></i>
-                    <input type="password" id="password" value="havis123" placeholder="Masukkan Password">
+                    <input type="password" id="password" value="" placeholder="Masukkan Password">
                 </div>
             </div>
 
@@ -2048,7 +2048,6 @@
             }
         }
 
-        // --- FUNGSI SINKRONISASI TANGGAL (FOTO TOKEN + AUDIT KAMAR + AUTO ISI ULANG) ---
         async function syncAllAuditByDate(dateStr) {
             const targetDate = dateStr || getTodayStrWIB();
             currentAuditDateStr = targetDate;
@@ -2082,7 +2081,6 @@
                 const savedInputs = res.auditInputs || {};
                 const autoIsiUlang = res.autoIsiUlang || {};
                 
-                // Render Foto Token Pagi & Malam (Urutan 201 -> 202 -> 203 -> 204)
                 let html = '';
                 ['201', '202', '203', '204'].forEach(kamar => {
                     let item = tokens[kamar] || { pagi: null, malam: null };
@@ -2105,7 +2103,6 @@
                         </div>
                     `;
 
-                    // Sinkronkan Inputan Pagi, Isi Ulang (Otomatis dari Pengeluaran atau Saved), & Malam
                     const kamarFull = `Kamar ${kamar}`;
                     const savedForKamar = savedInputs[kamar];
                     const autoIsiVal = parseFloat(autoIsiUlang[kamar]) || 0;
@@ -2146,7 +2143,6 @@
             const res = await callGAS('getAuditKamarData', { targetDateStr: dateStr });
             if (res && res.success) {
                 label.innerText = `Tanggal: ${res.displayDate}`;
-                // Urutan 201 -> 202 -> 203 -> 204
                 const kamarList = ['Kamar 201', 'Kamar 202', 'Kamar 203', 'Kamar 204'];
 
                 kamarList.forEach(kamarName => {
@@ -2265,7 +2261,6 @@
             renderDaftarKamarAudit();
             hitungTampilanAudit();
 
-            // Simpan otomatis ke Google Sheet (AUDIT_TOKEN) dengan jeda 1 detik setelah selesai mengetik
             const saveBadge = document.getElementById('audit-save-status-badge');
             if (saveBadge) {
                 saveBadge.innerText = "Menyimpan ke Sheet...";
